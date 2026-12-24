@@ -1,0 +1,14 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "=== ping"
+          curl -sS -m 10 -o /dev/null -w "ping %{http_code} %{time_total}\n" https://wildcat-api.dnull.xyz/v2/ping || echo "ping fail $?"
+          echo "=== script"
+          curl -sS -m 15 -o /dev/null -w "script %{http_code} %{size_download} %{time_total}\n" "https://wildcat-api.dnull.xyz/v2/script/daniillnull.nulls.brawlstars/70.877/release?client_pk=884045ECC249B4F065077BA63F8514DE6E9DD56A46EFB93BBB13141FC7F32247" || echo "script fail $?"
+          echo "=== check"
+          curl -sS -m 10 -w "\ncheck %{http_code} %{time_total}\n" https://wildcat-api.dnull.xyz/check || echo "check fail $?"
